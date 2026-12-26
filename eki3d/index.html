@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>よるの駅から だっしゅつ 3D</title>
+<meta name="description" content="夜の駅を見回して、手がかりを探して外に出る3Dの脱出ゲーム。文字は打ちません。">
+<meta property="og:title" content="よるの駅から だっしゅつ 3D">
+<meta property="og:description" content="見回して、調べて、外に出る。文字を打たない3Dの謎解き。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sorafjah.github.io/nazotoki/eki3d/">
+<meta property="og:image" content="https://sorafjah.github.io/nazotoki/eki3d/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1222">
+<style>
+@font-face{font-family:"UD";font-weight:700;src:url(fonts/ud700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d1222;color:#fff;overflow:hidden;overscroll-behavior:none;font:700 16px/1.6 "UD","BIZ UDPGothic","Hiragino Sans",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+[hidden]{display:none!important}
+.rnd{position:fixed;width:52px;height:52px;border-radius:50%;background:#0d1222cc;display:grid;place-items:center;padding:0}
+.rnd svg{width:28px;height:28px}
+#snd{left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
+#hint{right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));background:#ffd23f;color:#14181c;font-size:26px}
+#bottom{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
+#bottom>*{pointer-events:auto}
+.slot{width:64px;height:64px;border-radius:12px;background:#0d1222b0;border:3px solid #ffffff30;padding:4px}
+.slot:not(:empty){border-color:#ffffff90}
+.slot.sel{border-color:#ffd23f;background:#5b4a12e0}
+.slot svg{display:block;width:100%;height:100%}
+#back{position:static;width:64px;height:64px;background:#fff;color:#14181c;margin-right:8px}
+#msg{position:fixed;left:50%;translate:-50% 0;top:calc(max(12px,env(safe-area-inset-top)) + 64px);width:max-content;max-width:min(88vw,440px);background:#fff;color:#14181c;border-radius:12px;padding:10px 16px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}
+#msg.on{opacity:1}
+#start,#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+#start{background:linear-gradient(#0d1222d8,#0d122299)}
+h1{margin:0;font-size:clamp(28px,8vw,46px);line-height:1.35}
+h1 b{color:#ffd23f}
+.how{display:flex;gap:10px;margin:6px 0}
+.how div{width:104px;background:#1b2440;border-radius:14px;padding:10px 6px 8px;font-size:14px;line-height:1.4}
+.how svg{width:72px;height:72px;display:block;margin:0 auto 4px}
+.go{background:#ffd23f;color:#14181c;border-radius:34px;padding:14px 46px;font-size:22px}
+#end{justify-content:flex-end;padding-bottom:max(40px,env(safe-area-inset-bottom));animation:f 1s both}
+#end p{margin:0;font-size:18px;background:#0d1222cc;border-radius:12px;padding:8px 18px}
+#end h2{margin:0;font-size:40px;color:#fff;text-shadow:0 2px 12px #0009}
+#fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity 1.2s}
+@keyframes f{from{opacity:0}}
+@media(min-width:700px){.how div{width:140px;font-size:17px}.how svg{width:96px;height:96px}.slot,#back{width:76px;height:76px}#msg{font-size:19px}}
+@media(max-height:480px){.how svg{width:48px;height:48px}#start{gap:8px}.slot,#back{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="夜の駅の部屋"></canvas>
+<button class="rnd" id="snd" aria-label="音の あり なし"></button>
+<button class="rnd" id="hint" aria-label="ヒント" hidden>？</button>
+<div id="msg" role="status"></div>
+<div id="bottom" hidden>
+  <button class="rnd" id="back" aria-label="もどる" hidden><svg viewBox="0 0 28 28"><path d="M12 5L4 13L12 21M5 13H18Q24 13 24 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="slot"></button><button class="slot"></button><button class="slot"></button>
+</div>
+<div id="start">
+  <h1>よるの駅から<br><b>だっしゅつ</b> 3D</h1>
+  <div class="how">
+    <div><svg viewBox="0 0 72 72"><path d="M10 26Q36 10 62 26M54 17L63 26L52 31M18 17L9 26L20 31" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path id="hand" d="M31 62V38a5 5 0 0 1 10 0V48l10 3q5 2 4 8l-1 9H35L23 56q-1-6 5-3Z" fill="#fff"/></svg>みまわす</div>
+    <div><svg viewBox="0 0 72 72"><rect x="14" y="8" width="44" height="34" rx="4" fill="#5b6ea8"/><circle cx="36" cy="26" r="13" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M31 66V34a5 5 0 0 1 10 0V48l10 3q5 2 4 8l-1 9H35L23 58q-1-6 5-3Z" fill="#fff"/></svg>しらべる</div>
+    <div><svg viewBox="0 0 72 72"><rect x="6" y="40" width="26" height="26" rx="5" fill="#5b4a12" stroke="#ffd23f" stroke-width="3"/><circle cx="15" cy="53" r="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 53H27V57" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 34Q28 14 44 16M37 9L45 16L38 23" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="48" y="8" width="18" height="24" rx="3" fill="#aab2c0"/><circle cx="57" cy="18" r="3" fill="#14181c"/><path d="M57 18V25" stroke="#14181c" stroke-width="3"/></svg>えらんで<br>つかう</div>
+  </div>
+  <button class="go" id="go">はじめる</button>
+</div>
+<div id="fade"></div>
+<div id="end" hidden><h2>だっしゅつ！</h2><p id="res"></p><button class="go" id="again">もう1回</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
