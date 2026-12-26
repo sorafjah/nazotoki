@@ -1,0 +1,84 @@
+@font-face{font-family:"Dela";src:url(fonts/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"BIZ UDPG";font-weight:400;src:url(fonts/ud400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"BIZ UDPG";font-weight:700;src:url(fonts/ud700.woff2) format("woff2");font-display:swap}
+:root{--desk:#eef1f2;--paper:#fff;--ink:#14181c;--sub:#55606a;--line:#c5ccd1;
+--c0:#00a0d8;--c1:#e4247f;--c2:#f0ae00;--c3:#14181c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.75 "BIZ UDPG","BIZ UDPGothic","Hiragino Sans",sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--c0);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app{max-width:600px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+h1{margin:0;padding:10px 0;font:400 min(7vw,41px)/1.3 "Dela","BIZ UDPG",sans-serif;white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1 span{display:inline-block;transition:transform .22s ease-in}
+h1 span.flip{transform:scaleY(0)}
+h1.done{outline:none}
+#bar{display:flex;align-items:center;justify-content:space-between;height:32px;border-top:2px solid var(--ink)}
+#prog{display:flex;gap:7px;list-style:none;margin:0;padding:0}
+#prog li{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+#prog li.on{background:var(--k);border-color:var(--k)}
+#clock{font-variant-numeric:tabular-nums;font-weight:700}
+main{padding-top:14px}
+main.in>*{animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+p{margin:0 0 14px}
+.big{display:block;width:100%;min-height:54px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;font-size:18px}
+.big:active{transform:translateY(1px)}
+.plain{min-height:46px;border:2px solid var(--ink);border-radius:6px;background:transparent;font-weight:700;padding:0 18px}
+.lead{font-size:18px;line-height:1.9;margin:22px 0}
+.note{color:var(--sub);font-size:14px}
+/* 版(問題の紙) */
+.sheet{position:relative;background:var(--paper);margin-bottom:16px;padding:16px 26px 24px;min-height:330px;display:flex;flex-direction:column;overflow:hidden}
+.sheet>.art{position:absolute;inset:0;width:100%;height:100%;opacity:.3;pointer-events:none}
+.sheet>:not(.art):not(.reg){position:relative}
+.art path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.sheet h2{margin:0;font-size:15px}
+.sheet .q{font-weight:700;font-size:18px;margin:2px 0 8px}
+.fig{flex:1;display:grid;place-items:center}
+.fig svg{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font-family:"BIZ UDPG","BIZ UDPGothic",sans-serif;font-weight:700;fill:var(--ink)}
+.reg{position:absolute;width:14px;height:14px;border:0 solid var(--ink);opacity:.55}
+.reg.a{left:6px;top:6px;border-left-width:1.5px;border-top-width:1.5px}
+.reg.b{right:6px;top:6px;border-right-width:1.5px;border-top-width:1.5px}
+.reg.c{left:6px;bottom:6px;border-left-width:1.5px;border-bottom-width:1.5px}
+.reg.d{right:6px;bottom:6px;border-right-width:1.5px;border-bottom-width:1.5px}
+.boxes{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
+.boxes i{font-style:normal;font-weight:700;font-size:25px;line-height:44px;width:48px;height:48px;text-align:center;background:var(--paper);border:2px solid var(--line);border-radius:4px}
+.boxes i:first-child{border:4px solid var(--ink);line-height:40px}
+.ans{display:flex;gap:8px;margin:0}
+.ans input{flex:1;min-width:0;height:54px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 14px;font-size:18px}
+.ans input::placeholder{color:var(--sub)}
+.ans .big{width:auto;padding:0 22px}
+.msg{min-height:30px;margin:8px 0 6px;font-weight:700}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.hints{margin-top:4px}
+.hints ol{list-style:none;margin:0 0 12px;padding:0}
+.hints li{padding:10px 0;border-top:1px solid var(--line)}
+.hints li b{display:block;font-size:14px;color:var(--sub)}
+/* おわりの画面 */
+#stage{position:relative;margin:4px 0 14px;-webkit-user-select:none;user-select:none}
+.card{position:absolute;left:0;top:0;padding:0;border:1.5px solid #14181c55;background:color-mix(in srgb,var(--k) 7%,#fff);mix-blend-mode:multiply;touch-action:none;cursor:grab;text-align:center;transition:transform .28s cubic-bezier(.2,.8,.3,1);-webkit-tap-highlight-color:transparent}
+.card.drag{transition:none;cursor:grabbing}
+.card.sel{border:3px solid var(--ink)}
+.card .art{display:block;width:100%;pointer-events:none}
+.card .cap{display:flex;justify-content:center;gap:2px;padding-bottom:7px;font-weight:700;pointer-events:none;transition:opacity .2s}
+.card .cap i{font-style:normal;width:27px;line-height:25px;border:1px solid var(--line)}
+.card .cap i:first-child{border:3px solid var(--ink);line-height:21px}
+.card.pile .cap{opacity:0}
+#stage.fin .card{pointer-events:none;border-color:transparent;transition:transform .6s cubic-bezier(.2,.8,.3,1),opacity .4s .5s;opacity:0}
+#merged{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);opacity:0;transition:opacity .4s .5s;pointer-events:none}
+#stage.fin #merged{opacity:1}
+#merged path{transition:stroke .8s 1.2s}
+#stage.fin #merged path{stroke:var(--ink)}
+.void{transition:opacity 1s;opacity:0!important;pointer-events:none}
+.result{font:400 21px/1.6 "Dela","BIZ UDPG",sans-serif;margin:18px 0 6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:12px 0 22px}
+dt{color:var(--sub)}dd{margin:0;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;min-height:32px;cursor:pointer}
+@media(min-width:700px){body{font-size:18px}#app{padding-top:34px}.sheet{min-height:400px}.fig svg{max-width:440px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
